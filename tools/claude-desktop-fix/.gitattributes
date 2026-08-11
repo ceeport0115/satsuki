@@ -1,0 +1,11 @@
+# These files are executed by Windows, and their exact bytes matter:
+#   - .bat must be CRLF (cmd.exe mis-parses multi-line "( )" blocks with LF)
+#   - .ps1 must be CRLF + UTF-8 BOM (Windows PowerShell 5.1 needs the BOM to
+#     read the Chinese strings; without it they become mojibake)
+#
+# "-text" tells git to never touch EOLs on these paths, so the CRLF/BOM bytes
+# survive both a normal checkout AND a raw download from the GitHub web UI.
+# Do NOT change this to "text eol=crlf": that stores LF in the repo, and a raw
+# download would then hand the user an LF-only .bat again.
+*.bat -text
+*.ps1 -text
